@@ -1,7 +1,7 @@
 import {expect, test} from '@jest/globals';
 
-import {promises as fs} from 'fs';
-import {join} from 'path';
+import {promises as fs} from 'node:fs';
+import {join} from 'node:path';
 
 import {parseAnlz, parsePdb, RekordboxAnlz, RekordboxPdb, tableRows} from '../src/index';
 
