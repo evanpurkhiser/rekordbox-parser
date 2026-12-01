@@ -48,35 +48,39 @@ test('parse PDB files', async () => {
 
   expect(tracks).toHaveLength(3);
 
-  // Spot check the first track
-  expect(tracks[0].title.body.text).toEqual('Jitter 0.5');
-  expect(tracks[0].trackNumber).toEqual(2);
-  expect(tracks[0].discNumber).toEqual(1);
-  expect(tracks[0].duration).toEqual(177);
-  expect(tracks[0].sampleRate).toEqual(44100);
-  expect(tracks[0].sampleDepth).toEqual(16);
-  expect(tracks[0].bitrate).toEqual(320);
-  expect(tracks[0].tempo / 100).toEqual(175);
-  expect(tracks[0].playCount).toEqual(22);
-  expect(tracks[0].year).toEqual(2010);
-  expect(tracks[0].rating).toEqual(0);
-  expect(tracks[0].mixName.body.text).toEqual('');
-  expect(tracks[0].comment.body.text).toEqual('AWF032');
-  if (tracks[0].autoloadHotcues) {
-    expect(tracks[0].autoloadHotcues.body.text === 'ON').toEqual(true);
+  const firstTrack = tracks[0];
+
+  expect(firstTrack).toMatchObject({
+    title: {body: {text: 'Jitter 0.5'}},
+    trackNumber: 2,
+    discNumber: 1,
+    duration: 177,
+    sampleRate: 44100,
+    sampleDepth: 16,
+    bitrate: 320,
+    playCount: 22,
+    year: 2010,
+    rating: 0,
+    mixName: {body: {text: ''}},
+    comment: {body: {text: 'AWF032'}},
+    filePath: {
+      body: {text: '/Contents/Orbit1/Orbit1 EP #2/02. [08A] Orbit1 - Jitter 0.5.mp3'},
+    },
+    filename: {body: {text: '02. [08A] Orbit1 - Jitter 0.5.mp3'}},
+    fileSize: 7422729,
+    releaseDate: {body: {text: ''}},
+    analyzeDate: {body: {text: '2014-07-31'}},
+    dateAdded: {body: {text: '2015-06-14'}},
+  });
+  expect(firstTrack.tempo / 100).toEqual(175);
+
+  if (firstTrack.autoloadHotcues) {
+    expect(firstTrack.autoloadHotcues.body.text).toEqual('ON');
   }
 
-  if (tracks[0].kuvoPublic) {
-    expect(tracks[0].kuvoPublic.body.text === 'ON').toEqual(false);
+  if (firstTrack.kuvoPublic) {
+    expect(firstTrack.kuvoPublic.body.text === 'ON').toEqual(false);
   }
-  expect(tracks[0].filePath.body.text).toEqual(
-    '/Contents/Orbit1/Orbit1 EP #2/02. [08A] Orbit1 - Jitter 0.5.mp3',
-  );
-  expect(tracks[0].filename.body.text).toEqual('02. [08A] Orbit1 - Jitter 0.5.mp3');
-  expect(tracks[0].fileSize).toEqual(7422729);
-  expect(tracks[0].releaseDate.body.text).toEqual('');
-  expect(tracks[0].analyzeDate.body.text).toEqual('2014-07-31');
-  expect(tracks[0].dateAdded.body.text).toEqual('2015-06-14');
 });
 
 test('parse DAT ANLZ files', async () => {
